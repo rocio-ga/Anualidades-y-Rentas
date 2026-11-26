@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nivel 4 · Intereses devengados</title>
+<style>
+:root{--navy:#0d2a7a;--navy2:#061a52;--edge:#4aa3ff;--cyan:#35e6ff;--gold:#ffd23f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;overflow:hidden;color:var(--navy);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-weight:600;line-height:1.4;font-size:.95rem;background:#c4ecfb linear-gradient(#1fb0f2 0,#6fcff8 40%,#a9e2fb 100%)}
+svg{display:block;max-width:100%}
+.px svg{width:100%;height:100%;shape-rendering:crispEdges}
+.top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:calc(100% - 32px);max-width:1148px;margin:10px auto 0;background:var(--navy);border:4px solid var(--edge);border-radius:16px;box-shadow:0 4px 0 var(--navy2);color:#fff;padding:6px 14px}
+.top h1{margin:0;font-size:1.1rem;font-weight:800;line-height:1.2}.top h1 em{font-style:normal;color:var(--cyan)}
+.pips{display:flex;gap:5px;align-items:center;font-weight:800;font-size:.85rem}.pips b{margin-right:4px}
+.pips span{width:24px;height:24px;display:grid;place-items:center;font-weight:900;font-size:.8rem;background:rgba(255,255,255,.18);border:3px solid #7f9bd6;color:#cfe0ff}
+.pips span.on{background:var(--gold);color:var(--navy);border-color:#8a5a00}
+#hearts{display:flex;gap:5px;align-items:center}
+.hd{width:28px;height:24px;display:block;filter:drop-shadow(2px 2px 0 #7a0f14)}.hd.off{filter:grayscale(1) opacity(.4)}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:1.05fr 1fr;gap:16px;width:100%;max-width:1180px;margin:0 auto;padding:12px 16px 10px}
+.left{display:flex;flex-direction:column;gap:12px;min-height:0}
+.right{min-height:0;overflow:auto;padding:2px 6px 10px 2px}
+.case{position:relative;flex:none;background:#fff;border:4px solid var(--navy);border-radius:22px;padding:24px 16px 12px;margin-top:20px;box-shadow:0 5px 0 #8fc4ee;font-size:.98rem;font-weight:700;line-height:1.4}
+.badge{position:absolute;top:-20px;left:50%;transform:translateX(-50%);padding:0 18px;height:34px;border-radius:12px;background:var(--navy);color:var(--gold);border:3px solid #fff;outline:3px solid var(--navy);font-size:1rem;font-weight:900;display:grid;place-items:center;white-space:nowrap}
+.panel{background:var(--navy);color:#fff;border:4px solid var(--edge);border-radius:18px;box-shadow:0 5px 0 var(--navy2);padding:12px 14px}
+.left .panel{flex:1;min-height:0;display:flex;flex-direction:column}
+.panel h2{margin:0 0 2px;font-size:1.1rem;font-weight:900;color:var(--cyan)}
+.panel p.sub{margin:0 0 6px;color:#cfe0ff;font-size:.85rem}
+.tl{flex:1;min-height:0;display:flex;align-items:center;background:rgba(0,0,0,.22);border-radius:10px;padding:4px}
+.tl svg{width:100%;height:auto;max-height:100%}
+.tl text{font-family:inherit;font-weight:800;fill:#fff;font-size:19px}
+.hid{opacity:0;transition:opacity .5s}.hid.show{opacity:1}
+.qn{font-size:.82rem;color:var(--gold);font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+#qt{font-size:1.05rem;font-weight:800;margin:2px 0 10px}
+#opts{display:grid;grid-template-columns:1fr;gap:9px}
+.opt{width:100%;text-align:left;padding:9px 12px;background:#fff;color:var(--navy);border:4px solid var(--navy2);border-radius:10px;box-shadow:0 4px 0 var(--navy2);font:inherit;font-size:.95rem;font-weight:800;cursor:pointer}
+.opt:hover:not(:disabled){background:#e6f4ff}.opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--navy2)}
+.opt:focus-visible,.btn:focus-visible,.cta:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.opt.good{background:#b9f6c0;border-color:#0e6b34}.opt.bad{background:#ffd0cc;border-color:#b3261e;opacity:.75}
+.opt:disabled{cursor:default}.opt.fm{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1rem}
+.fb{margin-top:10px;border-radius:10px;font-weight:700;font-size:.92rem}
+.fb.good,.fb.bad{padding:8px 12px}.fb.good{background:#b9f6c0;color:#0b4d24}.fb.bad{background:#ffd0cc;color:#7a0f14}
+.btn,.cta{display:block;width:max-content;max-width:100%;margin:12px 0 0;padding:9px 20px;background:var(--gold);color:var(--navy);border:4px solid #3a2a00;box-shadow:0 5px 0 #b8860b;font:inherit;font-size:1rem;font-weight:900;text-decoration:none;border-radius:6px;cursor:pointer}
+.btn:active,.cta:active{transform:translateY(3px);box-shadow:0 2px 0 #b8860b}
+.card{background:#fff;color:var(--navy);border:5px solid var(--gold);border-radius:18px;box-shadow:0 0 0 3px var(--navy),0 6px 0 3px var(--navy2);padding:12px 16px;margin:4px 3px 0}
+.ch{display:flex;gap:12px;align-items:center;margin-bottom:4px}.ch h2{margin:0;font-size:1.3rem}.ch p{margin:0;color:#3d5a99;font-size:.88rem}
+.ch .px{width:48px;height:45px;flex:none}
+.row{border-top:3px dashed #cfe3f3;padding:6px 0}.row>b{display:block;font-size:.75rem;color:#0e6b34;text-transform:uppercase;letter-spacing:.05em}
+.f{background:#eef6ff;border:2px solid #b9d7f5;border-radius:10px;padding:4px 10px;display:inline-block;margin:2px 0;font-family:Georgia,"Times New Roman",serif;font-size:1rem;font-weight:400;max-width:100%;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 4px}
+.res{background:#b9f6c0;border-radius:10px;padding:8px 12px;border-top:0;margin-top:4px;font-size:1.1rem;font-weight:900}
+.res>b{color:#0b4d24}
+.acts{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.back{margin-top:12px;color:var(--navy);font-weight:800;font-size:.9rem}
+.ground{flex:none;height:18px;background:linear-gradient(#6fd44a 0 8px,#4aa832 8px 12px,#9a6a30 12px)}
+@media (max-width:900px){
+  body{height:auto;min-height:100dvh;overflow:auto}
+  .main{display:block}.left{margin-bottom:14px}.left .panel{display:block}
+  .right{overflow:visible;padding:0 3px}.top h1{font-size:.95rem}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Nivel 4 · <em>Préstamo en cuotas</em></h1>
+  <div class="pips" aria-label="Nivel 4 de 5"><b>Nivel</b><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span></div>
+  <div id="hearts" role="img" aria-label="Vidas"><i class="hd px" data-art="heart"></i><i class="hd px" data-art="heart"></i><i class="hd px" data-art="heart"></i></div>
+</header>
+<div class="main">
+  <div class="left">
+    <section class="case">
+      <div class="badge">CASO 4</div>
+      ¿Cuál será la cuota constante a pagar por un préstamo bancario de S/ 8 000, reembolsable en 4 cuotas cada fin de mes? El banco cobra una TNA del 36 % con capitalización mensual.
+    </section>
+    <section class="panel">
+      <h2>Tu escenario</h2>
+      <p class="sub">Cada respuesta correcta completa el esquema.</p>
+      <div class="tl"><svg viewBox="0 0 700 200" role="img" aria-label="Línea de tiempo del caso: préstamo de S/ 8 000 pagado en 4 cuotas mensuales">
+        <line x1="40" y1="100" x2="640" y2="100" stroke="#fff" stroke-width="4"/>
+        <g stroke="#fff" stroke-width="4"><line x1="60" y1="92" x2="60" y2="108"/><line x1="190" y1="92" x2="190" y2="108"/><line x1="320" y1="92" x2="320" y2="108"/><line x1="450" y1="92" x2="450" y2="108"/><line x1="580" y1="92" x2="580" y2="108"/></g>
+        <g text-anchor="middle"><text x="60" y="130">0</text><text x="190" y="130">1</text><text x="320" y="130">2</text><text x="450" y="130">3</text><text x="580" y="130">4</text><text x="665" y="130" style="font-size:14px">meses</text></g>
+        <g class="hid g-r" text-anchor="middle" stroke="#7fe08a" stroke-width="4" fill="#7fe08a">
+          <line x1="190" y1="48" x2="190" y2="84"/><polygon points="181,80 199,80 190,94" stroke="none"/>
+          <line x1="320" y1="48" x2="320" y2="84"/><polygon points="311,80 329,80 320,94" stroke="none"/>
+          <line x1="450" y1="48" x2="450" y2="84"/><polygon points="441,80 459,80 450,94" stroke="none"/>
+          <line x1="580" y1="48" x2="580" y2="84"/><polygon points="571,80 589,80 580,94" stroke="none"/>
+          <g stroke="none"><text x="190" y="38" style="fill:#7fe08a">R = ?</text><text x="320" y="38" style="fill:#7fe08a">R = ?</text><text x="450" y="38" style="fill:#7fe08a">R = ?</text><text x="580" y="38" style="fill:#7fe08a">R = ?</text></g>
+        </g>
+        <g class="hid g-p" text-anchor="middle"><rect x="10" y="52" width="100" height="30" fill="#8fc7ff" stroke="none"/><text x="60" y="73" style="fill:#0d2a7a;font-size:17px">P = 8 000</text></g>
+        <g class="hid g-i" text-anchor="middle"><text x="320" y="16" style="fill:#35e6ff">i = 3 % mensual</text></g>
+        <g class="hid g-n" text-anchor="middle"><path d="M60 146V158H580V146" fill="none" stroke="#ffd23f" stroke-width="4"/><text x="320" y="182" style="fill:#ffd23f">n = 4 meses</text></g>
+      </svg></div>
+    </section>
+  </div>
+  <div class="right">
+    <section class="panel" id="qpanel">
+    <div class="qn" id="qn"></div>
+    <div id="qt"></div>
+    <div id="opts"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <button class="btn" id="next" type="button" hidden></button>
+  </section>
+
+  <section class="panel" id="over" hidden>
+    <h2>¡Te quedaste sin vidas!</h2>
+    <p>Repasa los datos del caso e inténtalo de nuevo.</p>
+    <button class="btn" type="button" onclick="location.reload()">↻ Reintentar nivel 4</button>
+  </section>
+
+  <section class="card" id="sol" hidden>
+    <div class="ch"><i class="px" data-art="trophy"></i><div><h2>¡Nivel 4 superado!</h2><p>Tarjeta de solución · vidas restantes: <b id="left">3</b></p></div></div>
+    <div class="row"><b>1. Datos</b>P = S/ 8 000 · <var>i</var> = 36 % ÷ 12 = 3 % = 0,03 · <var>n</var> = 4 · R = ?</div>
+    <div class="row"><b>2. Fórmula</b><div class="f">R = P · [ <span class="frac"><span><var>i</var>(1 + <var>i</var>)<sup><var>n</var></sup></span><span>(1 + <var>i</var>)<sup><var>n</var></sup> − 1</span></span> ]</div></div>
+    <div class="row"><b>3. Aplicamos la fórmula</b>
+      <div class="f">R = 8 000 · [ <span class="frac"><span>0,03(1 + 0,03)<sup>4</sup></span><span>(1 + 0,03)<sup>4</sup> − 1</span></span> ] = 8 000 · 0.269027</div></div>
+    <div class="row res"><b>Respuesta</b>R = S/ 2 152,22 cada fin de mes</div>
+    <div class="row">Intereses devengados (con R sin redondear): 4R − 8 000 ≈ <b style="display:inline;color:inherit;font-size:inherit;text-transform:none;letter-spacing:0">S/ 608,87</b></div>
+    <div class="acts"><a class="cta" href="nivel5.html">▶ Ir al nivel 5</a><a class="back" href="nivel3.html">← Nivel 3</a></div>
+  </section>
+  </div>
+</div>
+<div class="ground"></div>
+
+<script>
+var PAL={o:'#8a4b00',y:'#ffc928',l:'#fff3a8',d:'#e08a00',w:'#ffffff',c:'#bfe6fb',r:'#e53935',R:'#ff8a80'};
+function px(el,rows){var w=rows[0].length,s='';
+  rows.forEach(function(r,y){for(var x=0;x<w;x++){var c=PAL[r[x]];if(c)s+='<rect x="'+x+'" y="'+y+'" width="1.03" height="1.03" fill="'+c+'"/>';}});
+  el.innerHTML='<svg viewBox="0 0 '+w+' '+rows.length+'" aria-hidden="true">'+s+'</svg>';}
+function mir(h){return h.map(function(s){return s+s.split('').reverse().join('').replace(/l/g,'y');});}
+var ART={
+  trophy:mir(["..oooooo",".olllyyy","oolllyyy","o.olllyy","o.olllyy","oo.lllyy","..dlllyy","...dllyy","....dlyy","......dy","......dy","......dy","....oyyy","...oyyyy","..oooooo"]),
+  heart:[".rr.rr.","rRrrrrr","rrrrrrr",".rrrrr.","..rrr..","...r..."]
+};
+document.querySelectorAll('[data-art]').forEach(function(e){px(e,ART[e.dataset.art]);});
+
+var N='(1 + <var>i</var>)<sup><var>n</var></sup>';
+function fr(a,b){return '<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';}
+var Q=[
+ {t:"¿Qué dato te dan en el caso?",
+  o:["P: el préstamo de S/ 8 000 que se recibe hoy","S: un monto final que se acumula","R: una cuota que ya se conoce","S y R a la vez"],a:0,rv:"g-p",
+  ok:"El préstamo de S/ 8 000 es el dinero que se recibe al inicio: el valor presente P.",
+  h:"Piensa en el dinero que el banco entrega hoy. ¿Qué dato representa un valor en el momento inicial?"},
+ {t:"¿Qué te piden calcular?",
+  o:["R: la cuota constante de cada fin de mes","P: el valor del préstamo","S: el monto final de la deuda","La tasa de interés"],a:0,rv:"g-r",
+  ok:"Piden la cuota constante que se paga cada fin de mes: la renta R.",
+  h:"Lee la pregunta del caso: “¿Cuál será la cuota constante…?”. Un pago igual y periódico es una renta."},
+ {t:"La TNA es del 36 % con capitalización mensual. ¿Cuál es la tasa efectiva mensual i?",
+  o:["36 %","9 %","3 %","12 %"],a:2,rv:"g-i",
+  ok:"Capitalización mensual: 36 % ÷ 12 meses = 3 % mensual, es decir, i = 0,03.",
+  h:"La tasa anual se reparte entre los 12 meses del año, no entre las cuotas: divide 36 % entre 12."},
+ {t:"¿Cuántos periodos n hay?",
+  o:["2","4","12","36"],a:1,rv:"g-n",
+  ok:"El préstamo se paga en 4 cuotas, una al final de cada mes: n = 4.",
+  h:"Cuenta las cuotas: cada una se paga a fin de mes."},
+ {t:"Tienes P y te piden R. ¿Qué fórmula usas?",
+  o:["R = P · [ "+fr('<var>i</var>'+N,N+' − 1')+" ]",
+     "R = S · [ "+fr('<var>i</var>',N+' − 1')+" ]",
+     "P = R · [ "+fr(N+' − 1','<var>i</var>'+N)+" ]",
+     "S = P · (1 + <var>i</var>)<sup><var>n</var></sup>"],a:0,rv:"",
+  ok:"Para repartir un valor presente P en cuotas iguales R se usa R = P · [ … ].",
+  h:"Tienes P (préstamo de hoy) y te piden R (cuota). Busca la fórmula con R a la izquierda y P a la derecha."}
+];
+var qi=0,lives=3,locked=false;
+function $(id){return document.getElementById(id);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hearts(){document.querySelectorAll('#hearts .hd').forEach(function(h,k){h.classList.toggle('off',k>=lives);});}
+function ask(){
+  var q=Q[qi];locked=false;
+  $('qn').textContent='Pregunta '+(qi+1)+' de '+Q.length;
+  $('qt').textContent=q.t;$('fb').className='fb';$('fb').textContent='';$('next').hidden=true;$('opts').innerHTML='';
+  shuffle(q.o.map(function(t,k){return {t:t,c:k===q.a};})).forEach(function(o){
+    var b=document.createElement('button');b.type='button';b.className='opt'+(o.t.indexOf('<')>-1?' fm':'');b.innerHTML=o.t;
+    b.onclick=function(){pick(b,o,q);};$('opts').appendChild(b);});
+}
+function pick(b,o,q){
+  if(locked||b.disabled)return;
+  if(o.c){
+    locked=true;b.classList.add('good');
+    document.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
+    $('fb').className='fb good';$('fb').textContent='✔ ¡Correcto! '+q.ok;
+    if(q.rv)document.querySelectorAll('.'+q.rv).forEach(function(e){e.classList.add('show');});
+    $('next').textContent=qi===Q.length-1?'Ver tarjeta de solución ▶':'Siguiente pregunta ▶';$('next').hidden=false;
+  }else{
+    lives--;hearts();b.classList.add('bad');b.disabled=true;
+    $('fb').className='fb bad';$('fb').textContent='✖ Casi. Pista: '+q.h;
+    if(lives<=0){locked=true;$('qpanel').hidden=true;$('over').hidden=false;}
+  }
+}
+$('next').onclick=function(){
+  qi++;
+  if(qi<Q.length){ask();return;}
+  $('qpanel').hidden=true;$('left').textContent=lives;$('sol').hidden=false;
+};
+ask();
+</script>
+</body>
+</html>

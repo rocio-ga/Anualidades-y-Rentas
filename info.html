@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Info · Intereses devengados</title>
+<style>
+:root{--navy:#0d2a7a;--navy2:#061a52;--edge:#4aa3ff;--cyan:#35e6ff;--gold:#ffd23f}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;overflow:hidden;color:var(--navy);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-weight:600;line-height:1.4;background:#c4ecfb linear-gradient(#1fb0f2 0,#6fcff8 45%,#a9e2fb 100%)}
+.px svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
+.cl{position:fixed;width:150px;z-index:0;pointer-events:none}.cl.a{left:14%;top:36px}.cl.b{right:14%;top:64px}
+.view{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:10px;width:100%;max-width:1180px;margin:0 auto;padding:10px 16px;position:relative;z-index:1;overflow-y:auto}
+.banner{background:var(--navy);border:4px solid var(--edge);border-radius:22px;box-shadow:0 0 0 3px var(--navy2),0 8px 0 var(--navy2);color:#fff;text-align:center;padding:8px 24px;font-size:clamp(.95rem,2.2vw,1.3rem);font-weight:800;line-height:1.2}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:980px}
+.panel{background:var(--navy);color:#fff;border:4px solid var(--edge);border-radius:18px;box-shadow:0 6px 0 var(--navy2);padding:10px 16px;width:100%}
+.panel.wide{max-width:980px}
+.panel h2{margin:0 0 4px;font-size:1.05rem;font-weight:900;color:var(--cyan)}
+.panel p{margin:0 0 5px;font-size:.88rem;font-weight:700}
+.f{background:#fff;color:var(--navy);border-radius:8px;padding:3px 10px;display:inline-block;margin:2px 0 5px;font-family:Georgia,"Times New Roman",serif;font-size:.95rem;font-weight:400;max-width:100%;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.88em;line-height:1.15}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 4px}
+.tw{background:#fff;color:var(--navy);border-radius:8px;overflow:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.82rem}
+th,td{padding:2px 10px;border-bottom:1px solid #cfe3f3;text-align:left;vertical-align:middle}
+th{background:#dff1ff;font-weight:900;padding:4px 10px}
+td.k{font-weight:900;color:#0e6b34}
+td .f{background:none;padding:0;margin:0;font-size:.9rem;overflow:visible}
+.panel .note{margin:5px 0 0;font-size:.8rem}
+.acts{display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:center}
+.btn{display:block;padding:10px 28px;background:var(--gold);color:var(--navy);border:4px solid #3a2a00;box-shadow:0 6px 0 #b8860b;font:inherit;font-size:1.1rem;font-weight:900;text-decoration:none;border-radius:6px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b8860b}
+.btn:focus-visible,.link:focus-visible{outline:4px solid var(--navy);outline-offset:4px}
+.link{font-weight:800;color:var(--navy)}
+.ground{flex:none;height:36px;position:relative;z-index:1;background:linear-gradient(#6fd44a 0 14px,#4aa832 14px 20px,#9a6a30 20px)}
+@media (max-width:900px){
+  body{height:auto;min-height:100dvh;overflow:auto}
+  .cl{display:none}.pair{grid-template-columns:1fr}.view{overflow-y:visible;justify-content:flex-start;gap:14px}
+}
+</style>
+</head>
+<body>
+<i class="cl a px" data-art="cloud"></i><i class="cl b px" data-art="cloud"></i>
+
+<main class="view">
+  <div class="banner">¡Aprende a identificar cada elemento!</div>
+
+  <div class="pair">
+    <section class="panel">
+      <h2>Ejemplo con P y S</h2>
+      <p>Depositas P = 1 000 con una tasa de 2 % mensual durante 3 meses.</p>
+      <div class="f">S = P·(1 + <var>i</var>)<sup><var>n</var></sup> = 1 000 · (1,02)<sup>3</sup> = 1 061,21</div>
+      <p>Los intereses devengados son S − P = 61,21.</p>
+    </section>
+    <section class="panel">
+      <h2>Ejemplo con R y S</h2>
+      <p>Depositas R = 200 al final de cada mes, con 2 % mensual durante 3 meses.</p>
+      <div class="f">S = R · <span class="frac"><span>(1,02)<sup>3</sup> − 1</span><span>0,02</span></span> = 612,08</div>
+    </section>
+  </div>
+
+  <section class="panel wide">
+    <h2>Las 6 fórmulas: qué convierte cada una</h2>
+    <p>Cada factor transforma un dato en otro. Si sabes qué tienes y qué te piden, ya sabes cuál usar.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Factor</th><th>Fórmula</th><th>Tienes</th><th>Te piden</th></tr></thead>
+      <tbody>
+        <tr><td class="k">FSC</td><td><span class="f">(1 + <var>i</var>)<sup><var>n</var></sup></span></td><td>P</td><td>S</td></tr>
+        <tr><td class="k">FSA</td><td><span class="f">(1 + <var>i</var>)<sup>−<var>n</var></sup></span></td><td>S</td><td>P</td></tr>
+        <tr><td class="k">FCS</td><td><span class="f"><span class="frac"><span>(1 + <var>i</var>)<sup><var>n</var></sup> − 1</span><span><var>i</var></span></span></span></td><td>R</td><td>S</td></tr>
+        <tr><td class="k">FDFA</td><td><span class="f"><span class="frac"><span><var>i</var></span><span>(1 + <var>i</var>)<sup><var>n</var></sup> − 1</span></span></span></td><td>S</td><td>R</td></tr>
+        <tr><td class="k">FRC</td><td><span class="f"><span class="frac"><span><var>i</var>(1 + <var>i</var>)<sup><var>n</var></sup></span><span>(1 + <var>i</var>)<sup><var>n</var></sup> − 1</span></span></span></td><td>P</td><td>R</td></tr>
+        <tr><td class="k">FAS</td><td><span class="f"><span class="frac"><span>(1 + <var>i</var>)<sup><var>n</var></sup> − 1</span><span><var>i</var>(1 + <var>i</var>)<sup><var>n</var></sup></span></span></span></td><td>R</td><td>P</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Aquí <var>i</var> es la tasa efectiva por periodo y <var>n</var> es el número de periodos.</p>
+  </section>
+
+  <div class="acts">
+    <a class="link" href="guia.html">← Atrás</a>
+    <a class="btn" href="nivel1.html">▶ Comenzar nivel 1</a>
+  </div>
+</main>
+<div class="ground"></div>
+
+<script>
+var PAL={w:'#ffffff',c:'#bfe6fb'};
+function px(el,rows){var w=rows[0].length,s='';
+  rows.forEach(function(r,y){for(var x=0;x<w;x++){var c=PAL[r[x]];if(c)s+='<rect x="'+x+'" y="'+y+'" width="1.03" height="1.03" fill="'+c+'"/>';}});
+  el.innerHTML='<svg viewBox="0 0 '+w+' '+rows.length+'" aria-hidden="true">'+s+'</svg>';}
+var CLOUD=["......wwww......","....wwwwwwww....","..wwwwwwwwwwww..",".wwwwwwwwwwwwww.","wwwwwwwwwwwwwwww","wwwwwwwwwwwwwwww",".cccccccccccccc."];
+document.querySelectorAll('[data-art]').forEach(function(e){px(e,CLOUD);});
+</script>
+</body>
+</html>
